@@ -52,6 +52,12 @@ void ctrld(va_list args, int *count)
 	division(d,count);
 }
 
+void ctrlu (va_list args, int *count)
+{
+	unsigned int un = va_arg(args,unsigned int);
+	division(un,count);
+}
+
 int generall_controller(va_list args, const char *str,int *count)
 {
 	int i;
@@ -70,6 +76,8 @@ int generall_controller(va_list args, const char *str,int *count)
 				ctrls(args, count);
 			if (str[i + 1] == 'd' || str[i + 1] == 'i')
 				ctrld(args, count);
+			if (str[i + 1] == 'u')
+				ctrlu(args, count);
 			if (str[i + 1] == '%')
 			{
 				write(1, &str[i + 1], 1);
@@ -105,6 +113,7 @@ int ft_printf(const char *str, ...)
 
 int main()
 {
+	printf("\n%d\n", ft_printf("%s", "--------%s-----------"));
 	printf("\n%d\n", ft_printf("%s", NULL));
 	printf("\n%d\n", ft_printf("%s", "Hikmet"));
 	printf("\n%d\n", ft_printf("%s", "Hikmet AKGUN"));
@@ -112,7 +121,13 @@ int main()
 	printf("\n%d\n", ft_printf("%%s", "Hikmet\0AKGUN"));
 	printf("\n%d\n", ft_printf("%%%s", "Hikmet\0AKGUN"));
 	printf("\n%d\n", ft_printf("%%s%", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%s", "--------%% and %%%-----------"));
 	printf("\n%d\n", ft_printf("%%%", "Hikmet\0AKGUN"));
 	printf("\n%d\n", ft_printf("%%", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%s", "--------%u-----------"));
+	printf("\n%d\n", ft_printf("%u", -424));
+	printf("\n%d\n", ft_printf("%u", 42));
+	printf("\n%d\n", ft_printf("%u", -1));
+	printf("\n%d\n", ft_printf("%u", 0u));
 	return (0);
 }
