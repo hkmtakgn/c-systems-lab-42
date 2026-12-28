@@ -12,6 +12,11 @@ void division (long d,int *count)
 	(*count)++;
 }
 
+void cnvrt_hexadecimal (va_list args,unsigned char *base)
+{
+	...will_continue_for_some_times.
+}
+
 void ctrlc(va_list args, int *count)
 {
 	char chr = va_arg(args, int);
@@ -58,6 +63,16 @@ void ctrlu (va_list args, int *count)
 	division(un,count);
 }
 
+void ctrlxX (va_list args,int *count,int isUpper)
+{
+	unsigned char *upperBase = "0123456789ABCDEF";
+	unsigned char *lowerBase = "0123456789abcdef";
+	if (isUpper)
+		cnvrt_hexadecimal(args,upperBase);
+	if (!isUpper)
+		cnvrt_hexadecimal(args,lowerBase);
+}
+
 int generall_controller(va_list args, const char *str,int *count)
 {
 	int i;
@@ -78,6 +93,10 @@ int generall_controller(va_list args, const char *str,int *count)
 				ctrld(args, count);
 			if (str[i + 1] == 'u')
 				ctrlu(args, count);
+			if (str[i + 1] == 'x')
+				ctrlxX(args,count,0);
+			if (str[i + 1] == 'X')
+				ctrlxX(args,count,1);
 			if (str[i + 1] == '%')
 			{
 				write(1, &str[i + 1], 1);
