@@ -14,7 +14,7 @@ void division (long d,int *count)
 
 void cnvrt_hexadecimal (va_list args,unsigned char *base)
 {
-	...will_continue_for_some_times.
+	...I'll get back to the project a few minutes.
 }
 
 void ctrlc(va_list args, int *count)
