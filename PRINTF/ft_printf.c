@@ -85,6 +85,8 @@ void ctrlxX(va_list args, int *count, int isUpper)
 
 int generall_controller(va_list args, const char *str, int *count)
 {
+	va_list copy;
+	va_copy(copy,args);
 	int i;
 	i = 0;
 	while (str[i] != '\0')
@@ -93,24 +95,31 @@ int generall_controller(va_list args, const char *str, int *count)
 		{
 			if (str[i + 1] == '\0')
 			{
+				va_end(copy);
 				return (-1);
 			}
-			if (str[i + 1] == 'c')
-				ctrlc(args, count);
-			if (str[i + 1] == 's')
-				ctrls(args, count);
-			if (str[i + 1] == 'd' || str[i + 1] == 'i')
-				ctrld(args, count);
-			if (str[i + 1] == 'u')
-				ctrlu(args, count);
-			if (str[i + 1] == 'x')
-				ctrlxX(args, count, 0);
-			if (str[i + 1] == 'X')
-				ctrlxX(args, count, 1);
-			if (str[i + 1] == '%')
+			else if (str[i + 1] == 'c')
+				ctrlc(copy, count);
+			else if (str[i + 1] == 's')
+				ctrls(copy, count);
+			else if (str[i + 1] == 'd' || str[i + 1] == 'i')
+				ctrld(copy, count);
+			else if (str[i + 1] == 'u')
+				ctrlu(copy, count);
+			else if (str[i + 1] == 'x')
+				ctrlxX(copy, count, 0);
+			else if (str[i + 1] == 'X')
+				ctrlxX(copy, count, 1);
+			else if (str[i + 1] == '%')
 			{
 				write(1, &str[i + 1], 1);
 				(*count)++;
+			}
+			else
+			{
+				write(1, &str[i], 1);
+				write(1, &str[i + 1], 1);
+				(*count) += 2;
 			}
 			i += 2;
 		}
@@ -121,6 +130,7 @@ int generall_controller(va_list args, const char *str, int *count)
 			(*count)++;
 		}
 	}
+	va_end(copy);
 	return (0);
 }
 
@@ -142,24 +152,26 @@ int ft_printf(const char *str, ...)
 
 int main()
 {
-	printf("\n%d\n", ft_printf("%s", "--------%s-----------"));
-	printf("\n%d\n", ft_printf("%s", NULL));
-	printf("\n%d\n", ft_printf("%s", "Hikmet"));
-	printf("\n%d\n", ft_printf("%s", "Hikmet AKGUN"));
-	printf("\n%d\n", ft_printf("%s", "Hikmet\0AKGUN"));
-	printf("\n%d\n", ft_printf("%%s", "Hikmet\0AKGUN"));
-	printf("\n%d\n", ft_printf("%%%s", "Hikmet\0AKGUN"));
-	printf("\n%d\n", ft_printf("%%s%", "Hikmet\0AKGUN"));
-	printf("\n%d\n", ft_printf("%s", "--------%% and %%%-----------"));
-	printf("\n%d\n", ft_printf("%%%", "Hikmet\0AKGUN"));
-	printf("\n%d\n", ft_printf("%%", "Hikmet\0AKGUN"));
-	printf("\n%d\n", ft_printf("%s", "--------%u-----------"));
-	printf("\n%d\n", ft_printf("%u", -424));
-	printf("\n%d\n", ft_printf("%u", 42));
-	printf("\n%d\n", ft_printf("%u", -1));
-	printf("\n%d\n", ft_printf("%u", 0u));
-	printf("\n%d\n", ft_printf("%s", "--------%xX-----------"));
-	printf("\n%d\n", ft_printf("%x", 255));
-	printf("\n%d\n", ft_printf("%X", 255));
+	printf("\n%d\n", ft_printf("%s\n", "--------%s-----------"));
+	printf("\n%d\n", ft_printf("%s\n", NULL));
+	printf("\n%d\n", ft_printf("%s\n", "Hikmet"));
+	printf("\n%d\n", ft_printf("%s\n", "Hikmet AKGUN"));
+	printf("\n%d\n", ft_printf("%s\n", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%s\n", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%%s\n", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%s%\n", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%s\n", "--------%% and %%%-----------"));
+	printf("\n%d\n", ft_printf("%%%\n", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%%\n", "Hikmet\0AKGUN"));
+	printf("\n%d\n", ft_printf("%s\n", "--------%u-----------"));
+	printf("\n%d\n", ft_printf("%u\n", -424));
+	printf("\n%d\n", ft_printf("%u\n", 42));
+	printf("\n%d\n", ft_printf("%u\n", -1));
+	printf("\n%d\n", ft_printf("%u\n", 0u));
+	printf("\n%d\n", ft_printf("%s\n", "--------%xX-----------"));
+	printf("\n%d\n", ft_printf("%x\n", 255));
+	printf("\n%d\n", ft_printf("%X\n", 255));
+	printf("\n%d\n", ft_printf("String'de Turkce karakter kontrolu : %s", "Hikşmet"));
+	printf("%s\n","Hİkşmet");
 	return (0);
 }
