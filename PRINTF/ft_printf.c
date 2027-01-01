@@ -12,7 +12,7 @@ void division(long d, int *count)
 	(*count)++;
 }
 
-void hexa_division(unsigned int nx, int *count, char *base)
+void hexa_division(unsigned long nx, int *count, char *base)
 {
 	if (nx > 15)
 		hexa_division(nx / 16, count, base);
@@ -44,7 +44,7 @@ void ctrls(va_list args, int *count)
 		scnd_str = "(null)";
 	while (scnd_str[j] != '\0')
 	{
-		write(1, &scnd_str[j], 1);
+		write(1, &scnd_str[j], sizeof(typeof(scnd_str[j])));
 		(*count)++;
 		j++;
 	}
@@ -71,6 +71,13 @@ void ctrlu(va_list args, int *count)
 {
 	unsigned int un = va_arg(args, unsigned int);
 	division(un, count);
+}
+void ctrlp(va_list args, int *count)
+{
+	unsigned long pn = va_arg(args,unsigned long);
+	write(1,"0x",2);
+	hexa_division(pn,count,"0123456789abcdef");
+	(*count) += 2;
 }
 
 void ctrlxX(va_list args, int *count, int isUpper)
@@ -106,6 +113,8 @@ int generall_controller(va_list args, const char *str, int *count)
 				ctrld(copy, count);
 			else if (str[i + 1] == 'u')
 				ctrlu(copy, count);
+			else if (str[i + 1] == 'p')
+				ctrlp(copy, count);
 			else if (str[i + 1] == 'x')
 				ctrlxX(copy, count, 0);
 			else if (str[i + 1] == 'X')
@@ -173,5 +182,11 @@ int main()
 	printf("\n%d\n", ft_printf("%X\n", 255));
 	printf("\n%d\n", ft_printf("String'de Turkce karakter kontrolu : %s", "Hikşmet"));
 	printf("%s\n","Hİkşmet");
+	printf("\n%s\n","--------%p-----------");
+	char *myName = "Hikmet";
+	char *ptrName;
+	ptrName = myName;
+	printf("%d\n", ft_printf("%p\n", ptrName));
+	printf("%p\n",ptrName);
 	return (0);
 }
