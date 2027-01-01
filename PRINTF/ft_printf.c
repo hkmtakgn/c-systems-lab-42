@@ -76,8 +76,8 @@ void ctrlp(va_list args, int *count)
 {
 	unsigned long pn = va_arg(args,unsigned long);
 	write(1,"0x",2);
-	hexa_division(pn,count,"0123456789abcdef");
 	(*count) += 2;
+	hexa_division(pn,count,"0123456789abcdef");
 }
 
 void ctrlxX(va_list args, int *count, int isUpper)
