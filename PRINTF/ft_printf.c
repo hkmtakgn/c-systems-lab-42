@@ -75,6 +75,12 @@ void ctrlu(va_list args, int *count)
 void ctrlp(va_list args, int *count)
 {
 	unsigned long pn = va_arg(args,unsigned long);
+	if (!pn)
+	{
+		write(1,"(nil)",5);
+		(*count) += 5;
+		return;
+	}
 	write(1,"0x",2);
 	(*count) += 2;
 	hexa_division(pn,count,"0123456789abcdef");
@@ -188,5 +194,12 @@ int main()
 	ptrName = myName;
 	printf("%d\n", ft_printf("%p\n", ptrName));
 	printf("%p\n",ptrName);
+	printf("pointer + null kontrolü :\n");
+	printf("%p\n",NULL);
+	ft_printf("%p\n",NULL);
+	printf("\n");
+	printf("%d\n",printf("%p",NULL));
+	printf("%d\n",ft_printf("%p",NULL));
+	printf("\n");
 	return (0);
 }
